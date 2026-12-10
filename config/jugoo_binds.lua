@@ -4,7 +4,20 @@
 local mainMod = "SUPER"
 local youtubeMusic = "BROWSER='" .. BROWSER .. "' jugoo-youtube-music"
 
--- This is intentionally the only custom Jugoo bind here: the main launcher / tray /
--- radial bindings live in ~/.config/hypr/config/binds/launcher.lua and must remain
--- the authoritative keys for the shell.
+-- The launcher / tray / radial bindings live in config/binds/launcher.lua.
+-- Music and the manual game override are managed here.
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(youtubeMusic), { locked = true })
+
+-- Repair the focused game window without relying on its WM_CLASS.
+hl.bind(mainMod .. " + SHIFT + G", require("config.jugoo_gaming").mark_active)
+
+-- Notes board, managed by Jugoo.
+hl.bind(mainMod .. " + ALT + A", hl.dsp.exec_cmd("gapplication action com.jugoo.Shell notes"))
+
+-- Immediate quick note, replacing the old editor shortcut.
+hl.unbind(mainMod .. " + T")
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("gapplication action com.jugoo.Shell quick-note"))
+
+-- Suspend the computer using the system sleep configuration.
+hl.unbind(mainMod .. " + SHIFT + Q")
+hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("systemctl suspend"))

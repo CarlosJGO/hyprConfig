@@ -55,7 +55,7 @@ return function(ctx)
     hl.bind(mainMod .. " + SHIFT + SUPER_R", function() onSuperRelease(true) end, { release = true, non_consuming = true })
 
     hl.bind(mainMod .. " + E",      launch(launchPrefix .. FILE_MANAGER))
-    hl.bind(mainMod .. " + T",      launch(launchPrefix .. EDITOR))
+    -- MainMod+T is managed by config.jugoo_binds (quick-note).
     hl.bind(mainMod .. " + C",      launch(launchPrefix .. CALCULATOR))
     hl.bind(mainMod .. " + k",      launch(launchPrefix .. CAMARA))
     hl.bind(mainMod .. " + o",      launch(launchPrefix .. OBSIDIAN))

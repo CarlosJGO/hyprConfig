@@ -242,6 +242,11 @@ local function gaming_allowed(window)
         return false
     end
 
+    -- A user-marked game may have no usable WM_CLASS or content hint.
+    if require("config.jugoo_gaming").is_game(window) then
+        return true
+    end
+
     if is_picture_in_picture(window) then
         return true
     end
@@ -270,7 +275,16 @@ end
 local function gaming_eject_destination()
     local last = hl.get_last_workspace()
     if last and last.name ~= gamingWsName and not last.special then
-        return last.id
+        -- Named workspaces may have no numeric id in Hyprland 0.57.
+        if last.addressable_name and last.addressable_name ~= "" then
+            return last.addressable_name
+        end
+        if last.id then
+            return last.id
+        end
+        if last.name and last.name ~= "" then
+            return tonumber(last.name) or ("name:" .. last.name)
+        end
     end
     return 1
 end

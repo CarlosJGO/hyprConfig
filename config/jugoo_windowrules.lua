@@ -165,7 +165,8 @@ hl.window_rule({
     float = true,
     center = false,
     persistent_size = false,
-    no_focus = true,
+    -- Allow pointer input without taking focus on arrival or hover.
+    no_focus = false,
     no_initial_focus = true,
     no_follow_mouse = true,
     focus_on_activate = false,
@@ -182,5 +183,42 @@ hl.layer_rule({
     match = {
         namespace = "^shell-(app-launcher|clipboard-picker|steam-games|radial-launcher)$",
     },
+    no_anim = true,
+})
+
+
+hl.layer_rule({
+    name = "SHELL-QT-VOLUME-OSD",
+    match = { namespace = "^shell-volume-osd$" },
+    no_anim = true,
+})
+
+
+hl.layer_rule({
+    name = "SHELL-QT-NOTIFICATION-WHISPER",
+    match = { namespace = "^shell-notification-whisper$" },
+    no_anim = true,
+})
+
+hl.layer_rule({
+    name = "SHELL-QT-PANELS",
+    match = { namespace = "^shell-qt-panel-(network|bluetooth|power)$" },
+    no_anim = true,
+    blur = true,
+})
+
+-- Detached notes are ordinary editable, movable windows, independent of overlays.
+hl.window_rule({
+    name = "SHELL-QT-QUICK-NOTE",
+    match = { title = "^Jugoo Qt Quick Note [0-9a-f]+.*$" },
+    float = true,
+    opacity = "1.0 override",
+    center = false,
+    persistent_size = false,
+    no_focus = false,
+    no_initial_focus = false,
+    focus_on_activate = true,
+    border_size = 0,
+    no_shadow = false,
     no_anim = true,
 })
