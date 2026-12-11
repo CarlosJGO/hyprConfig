@@ -1,0 +1,7 @@
+#!/bin/sh
+# Lanza una app: con `uwsm app --` si la sesión está gestionada por uwsm, si no, directamente.
+# Así los binds sirven tanto en un PC con uwsm como en uno sin él.
+if command -v uwsm >/dev/null 2>&1 && uwsm check is-active >/dev/null 2>&1; then
+    exec uwsm app -- "$@"
+fi
+exec "$@"

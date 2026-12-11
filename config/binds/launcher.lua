@@ -1,7 +1,7 @@
 return function(ctx)
     local hl = ctx.hl
     local mainMod = ctx.mainMod
-    local launchPrefix = "uwsm app -- "
+    local launchPrefix = "$HOME/.config/hypr/scripts/launch " -- usa uwsm solo si la sesión lo usa
     local launchRules = { tag = "+autoplace" }
     local jugoo_action = ctx.jugoo_action
     local jugoo_cmd = ctx.jugoo_cmd
