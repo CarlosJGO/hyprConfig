@@ -26,6 +26,7 @@ __pycache__/
 # Generated theme files
 config/jugoo_theme_generated.lua
 config/jugoo_atajos.lua
+config/jugoo_monitores.lua
 
 # Common local caches
 .cache/
