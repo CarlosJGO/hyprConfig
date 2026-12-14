@@ -25,7 +25,7 @@ MONITOR1 = ""
 MONITOR2 = ""
 MONITOR3 = ""
 PRIMARY_MONITOR = MONITOR1
-MONITOR_MODE = "preferred" -- p. ej. "1920x1080@100" en config/local_variables.lua
+MONITOR_MODE = "highres" -- la resolución más alta que ofrezca el monitor; para fijar una: "1920x1080@100" en config/local_variables.lua
 
 
 -- Workspaces
