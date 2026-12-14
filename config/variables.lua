@@ -2,7 +2,7 @@
 
 TERMINAL     = "kitty"
 FILE_MANAGER = "dolphin"
-BROWSER      = "zen-browser"
+BROWSER      = "firefox"
 EDITOR       = "gnome-text-editor --new-window"
 CALCULATOR   = "gnome-calculator"
 MUSIC        = "strawberry"
@@ -25,6 +25,7 @@ MONITOR1 = ""
 MONITOR2 = ""
 MONITOR3 = ""
 PRIMARY_MONITOR = MONITOR1
+MONITOR_MODE = "preferred" -- p. ej. "1920x1080@100" en config/local_variables.lua
 
 
 -- Workspaces

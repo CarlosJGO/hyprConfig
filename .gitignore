@@ -45,3 +45,6 @@ TASKS.md
 hyprland.conf
 
 config/local.lua
+config/local_variables.lua
+# Perfil del sistema (lo escribe AidyCOS al instalar/actualizar)
+config/aidycos.lua

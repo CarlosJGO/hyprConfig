@@ -6,6 +6,11 @@ require("config.autostart")
 require("config.colors")
 require("config.decorations")
 require("config.variables")
+-- Overrides opcionales, fuera de git (cargados antes de los binds):
+--   config/aidycos.lua          lo escribe el perfil AidyCOS; puede devolver { final = function() … end }
+--   config/local_variables.lua  variables de este equipo (navegador, modo del monitor…)
+local perfil_ok, perfil = pcall(require, "config.aidycos")
+pcall(require, "config.local_variables")
 require("config.environment")
 require("config.inputs")
 require("config.consume_fs")
@@ -17,12 +22,6 @@ require("config.windowrules")
 require("config.float_place")
 require("config.workspaces")
 pcall(require, "config.local") -- opcional: config/local.lua está en .gitignore
--- Desactivar la interfaz secundaria del teclado SEMICO
--- Evita conflictos con Bloq Mayús
-hl.device({
-	name = "semico---usb-gaming-keyboard--keyboard",
-	enabled = false,
-})
 
 -- >>> jugoo-acomodador begin
 require("config.jugoo_binds")
@@ -51,3 +50,7 @@ hl.config({
 	},
 })
 
+-- Ajustes finales del perfil del sistema (si lo hay), después de todo lo demás.
+if perfil_ok and type(perfil) == "table" and type(perfil.final) == "function" then
+	perfil.final()
+end
