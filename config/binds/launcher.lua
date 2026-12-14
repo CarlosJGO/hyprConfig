@@ -77,7 +77,7 @@ return function(ctx)
     hl.bind(mainMod .. " + ALT + S", jugoo_action("steam"))
 
     -- Session lock
-    hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("/home/carlosjgo/.local/bin/hyprlock-random-bg"))
+    hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("\"${XDG_BIN_HOME:-$HOME/.local/bin}/hyprlock-random-bg\""))
     -- Poweroff
     hl.bind(mainMod .. " + Delete", hl.dsp.exec_cmd("systemctl poweroff"))
 end

@@ -81,14 +81,14 @@ return function(ctx)
     hl.bind(
         mainMod .. " + SHIFT + SPACE",
         hl.dsp.exec_cmd(
-            "/home/carlosjgo/.config/hypr/scripts/toggle_minimizados.py"
+            "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/toggle_minimizados.py\""
         )
     )
 
     hl.bind(
         mainMod .. " + SHIFT + CONTROL + Space",
         hl.dsp.exec_cmd(
-            "/home/carlosjgo/.config/hypr/scripts/toggle_minimizados.py restore-all"
+            "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/toggle_minimizados.py\" restore-all"
         )
     )
 
