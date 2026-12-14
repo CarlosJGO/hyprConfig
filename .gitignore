@@ -25,6 +25,7 @@ __pycache__/
 
 # Generated theme files
 config/jugoo_theme_generated.lua
+config/jugoo_atajos.lua
 
 # Common local caches
 .cache/
@@ -40,3 +41,7 @@ MEMORY.md
 PRD.md
 RULES.md
 TASKS.md
+
+hyprland.conf
+
+config/local.lua
