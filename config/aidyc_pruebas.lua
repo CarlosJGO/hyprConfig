@@ -21,3 +21,11 @@ hl.window_rule({
     float = true,
     center = true,
 })
+
+-- Diálogo «Buscar Cliente» (Tk lo llama «Toplevel»).
+hl.window_rule({
+    name = "pruebas-aidyc-buscar-cliente",
+    match = { class = "^(Toplevel|Tk|tk|aidyc|com\\.aidyc\\.aidyc)$", title = "^Buscar Cliente$" },
+    float = true,
+    center = true,
+})
