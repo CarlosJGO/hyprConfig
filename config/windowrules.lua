@@ -179,7 +179,7 @@ hl.window_rule({
 })
 
 -- Gaming
--- Allowlist: content=game, steam_app*/gamescope, Steam "Launching..." splash,
+-- Allowlist: content=game, steam_app*/gamescope, Steam "Launching..."/"Iniciando..." splash,
 -- Picture-in-Picture (pinned overlay — must stay while gaming).
 -- Everything else that opens on or is moved into name:gaming is ejected.
 local gamingApps = "^(steam_app.*|gamescope)$"
@@ -201,7 +201,17 @@ hl.window_rule({
     float = true,
 })
 
-hl.window_rule({ match = { class = "^(steam)$", title = "^(Launching\\.{3})$" }, float = true, center = true, workspace = gamingWorkspace })
+-- The splash title follows Steam's UI language. It waits for the game on the
+-- gaming workspace without switching to it or taking focus.
+hl.window_rule({
+    match = { class = "^(steam)$", title = "^(Launching|Iniciando)(\\.{3}|…)$" },
+    float             = true,
+    center            = true,
+    workspace         = gamingWorkspace .. " silent",
+    no_initial_focus  = true,
+    focus_on_activate = false,
+    suppress_event    = "activate activatefocus",
+})
 hl.window_rule({
     match = {
         class         = gamingApps,
@@ -267,7 +277,7 @@ local function gaming_allowed(window)
     -- Keep the Steam launch splash with the game during startup.
     if class == "steam" then
         local title = window.title or ""
-        if title:match("^Launching") then
+        if title:match("^Launching") or title:match("^Iniciando") then
             return true
         end
     end
@@ -351,6 +361,72 @@ hl.on("workspace.active", function(workspace)
         sweep_gaming_workspace()
     end
 end)
+
+-- Never stay on an empty gaming workspace: leave for the first numbered
+-- workspace with windows; else workspace 1, with scratch open if it has any.
+local scratchName = "scratch"
+-- A game switches to gaming just before its window counts as open there.
+local gamingEnterCheckMs = 60
+-- Lets a launcher hand over to the game without bouncing in between.
+local gamingCloseCheckMs = 300
+
+local function is_real_window(window)
+    return window.mapped
+        and not window.pinned
+        and window.class ~= "com.jugoo.Shell"
+        and not is_picture_in_picture(window)
+end
+
+local function workspace_in_use(selector)
+    for _, w in ipairs(hl.get_workspace_windows(selector) or {}) do
+        if is_real_window(w) then
+            return true
+        end
+    end
+    return false
+end
+
+local function first_workspace_in_use()
+    local first
+    for _, ws in ipairs(hl.get_workspaces() or {}) do
+        if not ws.special and ws.id and ws.id > 0
+            and (not first or ws.id < first)
+            and workspace_in_use(tostring(ws.id)) then
+            first = ws.id
+        end
+    end
+    return first
+end
+
+local function leave_empty_gaming()
+    local active = hl.get_active_workspace()
+    if not active or active.name ~= gamingWsName or workspace_in_use(gamingWorkspace) then
+        return
+    end
+    local target = first_workspace_in_use()
+    hl.dispatch(hl.dsp.focus({ workspace = target or 1 }))
+    if target or not workspace_in_use("special:" .. scratchName) then
+        return
+    end
+    local shown = hl.get_active_special_workspace()
+    if not shown or shown.name ~= "special:" .. scratchName then
+        hl.dispatch(hl.dsp.workspace.toggle_special(scratchName))
+    end
+end
+
+local function schedule_leave_gaming(delayMs)
+    hl.timer(leave_empty_gaming, { timeout = delayMs, type = "oneshot" })
+end
+
+hl.on("workspace.active", function(workspace)
+    if workspace and workspace.name == gamingWsName then
+        schedule_leave_gaming(gamingEnterCheckMs)
+    end
+end)
+hl.on("window.close", function() schedule_leave_gaming(gamingCloseCheckMs) end)
+hl.on("window.move_to_workspace", function() schedule_leave_gaming(gamingCloseCheckMs) end)
+-- Gaming is the monitor's default workspace, so a session can start on it.
+hl.on("hyprland.start", function() schedule_leave_gaming(gamingCloseCheckMs) end)
 
 -- Apps que tú lanzas y suelen flotar: tag para float_place.
 -- Diálogos de Steam/Audacity/etc. NO entran aquí.
