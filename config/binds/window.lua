@@ -14,7 +14,9 @@ return function(ctx)
     ---------------------------
 
     -- Window manipulation
-    hl.bind(mainMod .. " + Escape",      hl.dsp.exec_cmd("hyprctl kill"))
+    -- On release: in kill mode Hyprland swallows Escape's release, so launching it on
+    -- press left Escape "held" and broke binds on a lone modifier (double-tap Super).
+    hl.bind(mainMod .. " + Escape",      hl.dsp.exec_cmd("hyprctl kill"), { release = true })
     hl.bind(mainMod .. " + Q",           hl.dsp.exec_cmd(disintegrateClose))
     hl.bind(mainMod .. " + ALT + Space", hl.dsp.window.float({ action = "toggle" }))
 
