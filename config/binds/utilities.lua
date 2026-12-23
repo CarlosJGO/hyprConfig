@@ -47,14 +47,13 @@ return function(ctx)
         { locked = true }
     )
 
-    -- Focus Strawberry's existing window, or launch the music player.
+    -- Focus Rustica's existing window, or launch the music player.
     hl.bind(
         mainMod .. " + SHIFT + Z",
         function()
             for _, window in ipairs(hl.get_windows()) do
                 if window.mapped and window.address
-                    and (window.class == "strawberry"
-                        or window.class == "org.strawberrymusicplayer.strawberry")
+                    and window.class == "rustica"
                 then
                     hl.dispatch(hl.dsp.focus({ window = "address:" .. window.address }))
                     return

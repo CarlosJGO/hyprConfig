@@ -109,7 +109,7 @@ Scripts viejos: `Deprecados/`.
 |------|----------|
 | Teclas de volumen / mute / mic | `wpctl` (sink/source por defecto) |
 | `SUPER + F9 / F10 / F11` | Media: `playerctl` prev / Jugoo play-stop / `playerctl` next |
-| `SUPER + SHIFT + F9 / F11` | Jugoo: bajar / subir volumen de Strawberry |
+| `SUPER + SHIFT + F9 / F11` | Jugoo: bajar / subir volumen de Rustica |
 | `SUPER + SHIFT + F10` | Jugoo: toggle popup del reproductor (`jugoo action media`) |
 | Brillo ± | `brightnessctl` |
 
