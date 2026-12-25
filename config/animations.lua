@@ -293,13 +293,15 @@ hl.config({
     },
 })
 
-hl.animation({
+-- Global: jugoo_windowrules.lua la cambia solo al entrar y salir de gaming.
+WORKSPACES = {
     leaf = "workspaces",
     enabled = true,
     speed = 4,
     bezier = "smoothIO",
     style = "slide",
-})
+}
+hl.animation(WORKSPACES)
 
 
 -- ============================================================
