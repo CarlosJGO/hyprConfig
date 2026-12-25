@@ -306,13 +306,15 @@ hl.animation({
 -- SPECIAL WORKSPACES
 -- ============================================================
 
-hl.animation({
+-- Global: jugoo_windowrules.lua la cambia solo para scratch y la vuelve a poner.
+SPECIAL_WORKSPACE_IN = {
     leaf = "specialWorkspaceIn",
     enabled = true,
     speed = 4,
     bezier = "smoothOut",
     style = "slide top",
-})
+}
+hl.animation(SPECIAL_WORKSPACE_IN)
 
 hl.animation({
     leaf = "specialWorkspaceOut",
