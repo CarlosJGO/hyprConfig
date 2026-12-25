@@ -106,8 +106,8 @@ end
 -- titles end with " — Jugoo Qt Center" and must not inherit center=true.
 local qt_cards = {
     { "SHELL-QT-CENTER", "^Jugoo Qt Center($| —)" },
-    { "SHELL-QT-CLIPBOARD", "^Jugoo Qt Clipboard($| —)" },
-    { "SHELL-QT-EMOJI", "^Jugoo Qt Emoji($| —)" },
+    { "SHELL-QT-CLIPBOARD", "^Jugoo Qt Clipboard.*$" },
+    { "SHELL-QT-EMOJI", "^Jugoo Qt Emoji.*$" },
 }
 
 for _, entry in ipairs(qt_cards) do
@@ -155,13 +155,22 @@ for _, entry in ipairs(qt_notification_cards) do
     })
 end
 
+-- They open by themselves (qml/stage): until then the window is empty, and
+-- blurring it would show its whole rectangle. Jugoo turns the blur on once it is open.
+hl.window_rule({
+    name = "SHELL-QT-EMERGE",
+    match = { title = "^Jugoo Qt (Center($| —)|Clipboard|Emoji|Notifications|Notification Toast|Crono).*$" },
+    no_blur = true,
+})
+
 hl.window_rule({
     name = "SHELL-QT-NOTIFICATION-TOAST",
     match = { title = "^Jugoo Qt Notification Toast.*$" },
     float = true,
     center = false,
     persistent_size = false,
-    -- Allow pointer input without taking focus on arrival or hover.
+    -- Allow pointer input. no_focus makes Hyprland skip the toast when
+    -- hit-testing; no_initial_focus/no_follow_mouse prevent focus stealing.
     no_focus = false,
     no_initial_focus = true,
     no_follow_mouse = true,
@@ -173,7 +182,22 @@ hl.window_rule({
     no_anim = false,
 })
 
--- Overlay animations live in GTK; suppress Hyprland layer slide.
+-- Passive volume HUD is a layer, so fullscreen and special workspaces cannot
+-- hide it or subject it to normal-window workspace routing. As the question
+-- about a monitor, it animates itself.
+hl.layer_rule({
+    name = "SHELL-QT-VOLUME-OSD",
+    match = { namespace = "^shell-(volume-osd|monitor-confirm)$" },
+    no_anim = true,
+})
+
+-- Shell-managed layers animate their own contents; avoid a second transition.
+hl.layer_rule({
+    name = "SHELL-QT-NOTIFICATION-WHISPER",
+    match = { namespace = "^shell-notification-whisper$" },
+    no_anim = true,
+})
+
 hl.layer_rule({
     name = "jugoo-puertas-no-anim",
     match = {
@@ -182,26 +206,23 @@ hl.layer_rule({
     no_anim = true,
 })
 
-
-hl.layer_rule({
-    name = "SHELL-QT-VOLUME-OSD",
-    match = { namespace = "^shell-volume-osd$" },
-    no_anim = true,
-})
-
-
-hl.layer_rule({
-    name = "SHELL-QT-NOTIFICATION-WHISPER",
-    match = { namespace = "^shell-notification-whisper$" },
-    no_anim = true,
-})
-
+-- These panels resize their actual layer surface in QML, with fixed top/left.
 hl.layer_rule({
     name = "SHELL-QT-PANELS",
     match = { namespace = "^shell-qt-panel-(network|bluetooth|power)$" },
     no_anim = true,
     blur = true,
+    -- They unfold inside their surface: no blur where there is still nothing.
+    ignore_alpha = 0.05,
 })
+
+-- The same without blur, and the layer where the bar icons jump.
+hl.layer_rule({
+    name = "SHELL-QT-STAGE",
+    match = { namespace = "^shell-qt-(stage|panel-(tasks|weather))$" },
+    no_anim = true,
+})
+
 
 -- Detached notes are ordinary editable, movable windows, independent of overlays.
 hl.window_rule({
@@ -215,7 +236,10 @@ hl.window_rule({
     no_initial_focus = false,
     focus_on_activate = true,
     border_size = 0,
-    no_shadow = false,
+    -- It swings from its pin (qml/stage/Pinned.qml): Jugoo gives it its shadow
+    -- once it is still.
+    no_blur = true,
+    no_shadow = true,
     no_anim = true,
 })
 
