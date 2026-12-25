@@ -293,7 +293,7 @@ hl.config({
     },
 })
 
--- Global: jugoo_windowrules.lua la cambia solo al entrar y salir de gaming.
+-- Global: jugoo_windowrules.lua la cambia solo al entrar y salir de gaming y Música.
 WORKSPACES = {
     leaf = "workspaces",
     enabled = true,
@@ -308,7 +308,7 @@ hl.animation(WORKSPACES)
 -- SPECIAL WORKSPACES
 -- ============================================================
 
--- Global: jugoo_windowrules.lua la cambia solo para scratch y la vuelve a poner.
+-- Global: jugoo_windowrules.lua las cambia solo para scratch y minimizados y las vuelve a poner.
 SPECIAL_WORKSPACE_IN = {
     leaf = "specialWorkspaceIn",
     enabled = true,
@@ -318,13 +318,14 @@ SPECIAL_WORKSPACE_IN = {
 }
 hl.animation(SPECIAL_WORKSPACE_IN)
 
-hl.animation({
+SPECIAL_WORKSPACE_OUT = {
     leaf = "specialWorkspaceOut",
     enabled = true,
     speed = 3,
     bezier = "smooth",
     style = "slide bottom",
-})
+}
+hl.animation(SPECIAL_WORKSPACE_OUT)
 
 
 -- ============================================================
@@ -359,12 +360,14 @@ hl.animation({
     bezier = "smoothOut",
 })
 
-hl.animation({
+-- Global: jugoo_windowrules.lua la acelera para las ventanas minimizadas.
+FADE_SWITCH = {
     leaf = "fadeSwitch",
     enabled = true,
     speed = 3,
     bezier = "smoothIO",
-})
+}
+hl.animation(FADE_SWITCH)
 
 hl.animation({
     leaf = "fadeShadow",
