@@ -13,8 +13,9 @@ Gestos: `~/.config/hypr/config/inputs.lua`
 | Bind | Qué hace |
 |------|----------|
 | `SUPER + P` | **hyprpicker** — selector de color (copia al clipboard, `-a -n`) |
-| `SUPER + SHIFT + P` | Screenshot **completo** con Flameshot → `~/Pictures` |
-| `SUPER + SHIFT + C` | Screenshot de **región** (Flameshot GUI) |
+| `SUPER + SHIFT + C` | Captura de una **zona** (Jugoo): se ajusta con el ratón; `Ctrl+C` copia (sin elegir zona, todo), `Ctrl+S` guarda |
+| `SUPER + SHIFT + C + Espacio` | Captura de la pantalla **completa** (sin soltar la C): la guarda y la copia |
+| `SUPER + SHIFT + P` | Lo mismo que la anterior |
 | `SUPER + SHIFT + X` | OCR de pantalla (`~/.local/bin/ocr-wayland.sh`) |
 | `SUPER + M` | Toggle salida de audio (auriculares ↔ parlantes) |
 | `SUPER + Home` | Toggle **juguetes** tiled (reparte partiendo la ventana más grande; no sigue el mouse) |

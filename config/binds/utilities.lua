@@ -24,10 +24,28 @@ return function(ctx)
     -- Screen Capture
     hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a -n"))
 
-    hl.bind(
-        mainMod .. " + SHIFT + C",
-        hl.dsp.exec_cmd("flameshot gui")
-    )
+    -- Capturas de Jugoo. SUPER+SHIFT+C: congela la pantalla para elegir una zona.
+    -- Con Espacio antes de soltar la C: la pantalla completa, sin congelar nada.
+    -- Por eso la zona espera a que se suelte la C (o un momento, si se mantiene).
+    -- El Espacio lo atiende el atajo de minimizar (binds/workspaces.lua).
+    local captura_pendiente = 0     -- 0: ninguna
+    local captura_numero = 0
+    local function capturar_zona(numero)
+        if captura_pendiente == 0 or (numero and numero ~= captura_pendiente) then return end
+        captura_pendiente = 0
+        hl.dispatch(ctx.jugoo_action("screenshot"))
+    end
+    function ctx.capturar_pantalla()
+        captura_pendiente = 0
+        hl.dispatch(ctx.jugoo_action("screenshot-full"))
+    end
+    hl.bind(mainMod .. " + SHIFT + C", function()
+        captura_numero = captura_numero + 1
+        captura_pendiente = captura_numero
+        local numero = captura_numero
+        hl.timer(function() capturar_zona(numero) end, { timeout = 200, type = "oneshot" })
+    end)
+    hl.bind(mainMod .. " + SHIFT + C", function() capturar_zona() end, { release = true })
 
     hl.bind(
         mainMod .. " + SHIFT + X",
@@ -36,7 +54,7 @@ return function(ctx)
 
     hl.bind(
         mainMod .. " + SHIFT + P",
-        hl.dsp.exec_cmd("flameshot full -p $HOME/Pictures")
+        function() ctx.capturar_pantalla() end
     )
 
 

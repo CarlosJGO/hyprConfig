@@ -214,8 +214,7 @@ Knobs útiles (env):
 | Bin | Bind / rol |
 |-----|------------|
 | `hyprpicker` | `SUPER + P` |
-| `flameshot` | `SUPER + SHIFT + C/P` |
-| `jugoo` | launcher, emoji, clipboard, settings, session |
+| `jugoo` | capturas (`SUPER + SHIFT + C/P`), launcher, emoji, clipboard, settings, session |
 | `qs` / Quickshell | overlay de efectos (desintegración) |
 | `grim` | captura de región para efectos |
 | `wpctl` / `brightnessctl` / `playerctl` | volumen, brillo, media |

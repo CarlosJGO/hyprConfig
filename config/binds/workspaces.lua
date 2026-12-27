@@ -78,12 +78,17 @@ return function(ctx)
 
 
     -- Special workspace (minimizados / scratchpad)
-    hl.bind(
-        mainMod .. " + SHIFT + SPACE",
-        hl.dsp.exec_cmd(
-            "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/toggle_minimizados.py\""
-        )
+    local minimizar = hl.dsp.exec_cmd(
+        "\"${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/toggle_minimizados.py\""
     )
+    hl.bind(mainMod .. " + SHIFT + SPACE", function()
+        -- Con la C pulsada es la captura de la pantalla completa (binds/utilities.lua).
+        if ctx.capturar_pantalla and (hl.is_key_down("c") or hl.is_key_down("C")) then
+            ctx.capturar_pantalla()
+        else
+            hl.dispatch(minimizar)
+        end
+    end)
 
     hl.bind(
         mainMod .. " + SHIFT + CONTROL + Space",
