@@ -46,6 +46,7 @@ Gestos: `~/.config/hypr/config/inputs.lua`
 | `SUPER + CONTROL + SHIFT + Left/Right` | Mover ventana a workspace m±1 |
 | `SUPER + CONTROL + SHIFT + scroll` | Idem con rueda |
 | `SUPER + CONTROL + SHIFT + 1..N` | Mover a workspace relativo del monitor (`m~N`) |
+| `SUPER + SHIFT + M` | Llevar la ventana al workspace **Musica** (la mascota de Jugoo baila con lo que suene ahí) |
 | `SUPER + click izq` | Arrastrar ventana |
 | `SUPER + click der` | Redimensionar ventana |
 
