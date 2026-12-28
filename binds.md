@@ -39,7 +39,7 @@ Gestos: `~/.config/hypr/config/inputs.lua`
 | `SUPER + J` | Dwindle: togglesplit |
 | `SUPER + Left/Right/Up/Down` | Mover foco |
 | `ALT + Tab` | Ciclar ventanas |
-| `SUPER + Tab` | Ciclar ventanas (Hyprland; Jugoo no tiene window-switcher) |
+| `SUPER + Tab` | Espacios de trabajo como soles, con sus ventanas en órbita (Jugoo) |
 | `SUPER + SHIFT + flechas` | Mover ventana en esa dirección |
 | `SUPER + SHIFT + 1/2/3` | Mover ventana al monitor 1/2/3 |
 | `SUPER + SHIFT + scroll` | Mover ventana a monitor ±1 |

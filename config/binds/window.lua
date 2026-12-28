@@ -74,11 +74,8 @@ return function(ctx)
     hl.bind(mainMod .. " + Down",  hl.dsp.focus({ direction = "down" }))
 
     hl.bind("ALT + Tab",         hl.dsp.window.cycle_next())
-    -- No Jugoo window-switcher: keep a Hyprland cycle on Super+Tab (same family as ALT+Tab).
-    hl.bind(
-        mainMod .. " + Tab",
-        hl.dsp.exec_cmd("qs ipc -c overview call overview toggle")
-    )
+    -- Workspaces as suns with their windows in orbit (Jugoo).
+    hl.bind(mainMod .. " + Tab", ctx.jugoo_action("orbit"))
 
 
     -- Move active window around workspaces & monitors
