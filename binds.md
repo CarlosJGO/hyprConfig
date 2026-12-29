@@ -81,6 +81,7 @@ Scripts viejos: `Deprecados/`.
 | `SUPER + A` | Jugoo notificaciones |
 | `SUPER + L` | Bloquear sesión (`loginctl lock-session`) |
 | `SUPER + ALT + C` | Jugoo menú de sesión / power |
+| `SUPER + CONTROL + J` | Reiniciar Jugoo (también si está colgado o cerrado) |
 | `SUPER + Delete` | Apagar el sistema (`systemctl poweroff`) |
 | `SUPER + SHIFT + W` | Wallpaper (`waywallen`; no es panel Jugoo) |
 

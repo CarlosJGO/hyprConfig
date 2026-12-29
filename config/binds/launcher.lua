@@ -75,6 +75,10 @@ return function(ctx)
     hl.bind(mainMod .. " + ALT + C", jugoo_cmd("action session"))
     -- Steam games panel (right screen edge); SUPER+S / SUPER+SHIFT+S stay for the scratchpad.
     hl.bind(mainMod .. " + ALT + S", jugoo_action("steam"))
+    -- Reiniciar Jugoo desde fuera: sirve también si está colgado (KILL a los 3 s) o cerrado.
+    -- El patrón exacto deja en paz a su Qt y al servicio --task-watcher.
+    hl.bind(mainMod .. " + CONTROL + J", hl.dsp.exec_cmd(
+        [[p='^python3 -m shell$'; pkill -f "$p"; timeout 3 pidwait -f "$p"; pkill -KILL -f "$p"; exec "${XDG_BIN_HOME:-$HOME/.local/bin}/jugoo"]]))
 
     -- Session lock
     hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("\"${XDG_BIN_HOME:-$HOME/.local/bin}/hyprlock-random-bg\""))
