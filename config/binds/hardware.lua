@@ -101,7 +101,8 @@ return function(ctx)
 
     hl.bind(
         "XF86MonBrightnessDown",
-        hl.dsp.exec_cmd("brightnessctl set 5%-"),
+        -- Nunca por debajo del 1 %: con 0 la pantalla se apaga. -n no entiende porcentajes.
+        hl.dsp.exec_cmd("brightnessctl -n$(($(brightnessctl max) / 100)) set 5%-"),
         { locked = true, repeating = true }
     )
 
