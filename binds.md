@@ -66,7 +66,7 @@ Scripts viejos: `Deprecados/`.
 | Bind | Qué hace |
 |------|----------|
 | `SUPER + Return` | Jugoo: preguntar a la IA (`jugoo action ask`) |
-| `SUPER + E` | File manager (Dolphin) |
+| `SUPER + E` | File manager (AidyCExplorer) |
 | `SUPER + T` | Editor de texto |
 | `SUPER + C` | Calculadora |
 | `SUPER + K` | Cámara (Snapshot) |

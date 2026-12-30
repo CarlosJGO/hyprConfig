@@ -64,7 +64,7 @@ Solo reubica si se solapan con **otra flotante** (no pineada). Encima de tiled s
 Cómo se marca:
 
 1. **Binds de apps** (`binds.lua` → `launch()`): añaden `tag = "+autoplace"` al lanzar.
-2. **Windowrules** de tus floats “de verdad” (Dolphin principal, calc, editor, utils…): también `+autoplace`.
+2. **Windowrules** de tus floats “de verdad” (AidyCExplorer principal, calc, editor, utils…): también `+autoplace`.
 3. **Juguetes floating**: tag + título `juguete:*`.
 
 **No** se marcan: modales genéricos, diálogos Steam/Audacity, popups Jugoo, etc.
