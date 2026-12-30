@@ -4,7 +4,7 @@ return function(ctx)
     local ant = ctx.ant
     local play = ctx.play
     local sgt = ctx.sgt
-    local jugoo_cmd = ctx.jugoo_cmd
+    local jugoo_action = ctx.jugoo_action
 
     ---------------------------
     ---- HARDWARE CONTROLS ----
@@ -64,13 +64,13 @@ return function(ctx)
 
     hl.bind(
         mainMod .. " + " .. play,
-        jugoo_cmd("action playStopMusic"),
+        jugoo_action("playStopMusic"),
         { locked = true }
     )
 
     hl.bind(
         mainMod .. " + SHIFT + F4",
-        jugoo_cmd("action media"),
+        jugoo_action("media"),
         { locked = true }
     )
 
@@ -82,13 +82,13 @@ return function(ctx)
 
     hl.bind(
         mainMod .. " + SHIFT + " .. ant,
-        jugoo_cmd("action musicVolumeDown"),
+        jugoo_action("musicVolumeDown"),
         { locked = true, repeating = true }
     )
 
     hl.bind(
         mainMod .. " + SHIFT + " .. sgt,
-        jugoo_cmd("action musicVolumeUp"),
+        jugoo_action("musicVolumeUp"),
         { locked = true, repeating = true }
     )
 

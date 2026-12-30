@@ -77,7 +77,6 @@ Scripts viejos: `Deprecados/`.
 | `SUPER + V` | Jugoo clipboard |
 | Double-tap Super | Terminal (kitty vía uwsm) |
 | `SUPER + Z` | Jugoo settings (también desde Search) |
-| `SUPER + X` | Jugoo control center |
 | `SUPER + A` | Jugoo notificaciones |
 | `SUPER + L` | Bloquear sesión (`loginctl lock-session`) |
 | `SUPER + ALT + C` | Jugoo menú de sesión / power |

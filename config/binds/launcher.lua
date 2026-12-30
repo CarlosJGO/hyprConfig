@@ -4,7 +4,6 @@ return function(ctx)
     local launchPrefix = "$HOME/.config/hypr/scripts/launch " -- usa uwsm solo si la sesión lo usa
     local launchRules = { tag = "+autoplace" }
     local jugoo_action = ctx.jugoo_action
-    local jugoo_cmd = ctx.jugoo_cmd
     local TERMINAL = ctx.TERMINAL
     local FILE_MANAGER = ctx.FILE_MANAGER
     local EDITOR = ctx.EDITOR
@@ -27,7 +26,7 @@ return function(ctx)
     hl.bind("mouse:272", jugoo_action("dismiss-popups-outside"), { non_consuming = true })
     hl.bind("mouse:273", jugoo_action("dismiss-popups-outside"), { non_consuming = true })
 
-    hl.bind(mainMod .. " + Return", jugoo_cmd("action ask"))
+    hl.bind(mainMod .. " + Return", jugoo_action("ask"))
 
     -- Double-tap Super → terminal. Needs "SUPER + SUPER_L/R" (not bare SUPER_L):
     -- on release the SUPER modmask is still set, so modmask:0 never matches.
@@ -70,9 +69,8 @@ return function(ctx)
     hl.bind(mainMod .. " + V",      jugoo_action("clipboard"))
     hl.bind(mainMod .. " + Z",      jugoo_action("radial-launcher"))
     hl.bind(mainMod .. " + mouse:274", jugoo_action("radial-launcher-cursor"))
-    hl.bind(mainMod .. " + X",      jugoo_cmd("action control-center"))
-    hl.bind(mainMod .. " + A",      jugoo_cmd("action notifications"))
-    hl.bind(mainMod .. " + ALT + C", jugoo_cmd("action session"))
+    hl.bind(mainMod .. " + A",      jugoo_action("notifications"))
+    hl.bind(mainMod .. " + ALT + C", jugoo_action("session"))
     -- Steam games panel (right screen edge); SUPER+S / SUPER+SHIFT+S stay for the scratchpad.
     hl.bind(mainMod .. " + ALT + S", jugoo_action("steam"))
     -- Reiniciar Jugoo desde fuera: sirve también si está colgado (KILL a los 3 s) o cerrado.
