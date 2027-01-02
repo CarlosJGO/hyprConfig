@@ -11,7 +11,7 @@
 
 local AUTOPLACE_TAG = "autoplace"
 local JUGUETE_PREFIX = "juguete:"
-local FIXED_CAMERA_CLASS = "org.gnome.Snapshot"
+local FIXED_CAMERA_CLASS = "carmara"
 
 local MARGIN = 16
 local GAP = 10

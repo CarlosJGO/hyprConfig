@@ -204,8 +204,8 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "gnome-snapshot-camera",
-    match = { class = "^org\\.gnome\\.Snapshot$" },
+    name = "carmara",
+    match = { class = "^carmara$" },
     float = true,
     persistent_size = true,
     size = { "1110", "625" },
@@ -215,14 +215,14 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "gnome-snapshot-camera-wobble-move",
-    match = { class = "^org\\.gnome\\.Snapshot$" },
+    name = "carmara-wobble-move",
+    match = { class = "^carmara$" },
     tag = "+shader_move:" .. WOBBLE_SHADER .. "@2.0",
 })
 
 hl.window_rule({
-    name = "gnome-snapshot-camera-wobble-resize",
-    match = { class = "^org\\.gnome\\.Snapshot$" },
+    name = "carmara-wobble-resize",
+    match = { class = "^carmara$" },
     tag = "+shader_resize:" .. WOBBLE_SHADER .. "@2.0",
 })
 
@@ -278,9 +278,9 @@ hl.window_rule({
 local terminals = "^(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)$"
 
 hl.window_rule({ match = { class = "^(firefox|zen)$" }, opacity = "1.0 override" })
--- Terminals: keep Kitty/Ghostty transparency, but let Hyprland apply a very light blur
--- behind them so the wallpaper is softened and the text remains readable.
-hl.window_rule({ match = { class = terminals }, opacity = "1.0 override" })
+-- Terminales de cristal esmerilado: con foco, sin foco y a pantalla completa (ahí opacas).
+-- Más bajo = más transparente, pero también aclara el texto. El desenfoque está al final de hyprland.lua.
+hl.window_rule({ match = { class = terminals }, opacity = "0.80 override 0.70 override 1.0 override" })
 
 
 hl.window_rule({ match = { class = "^(mpv|org.kde.haruna|.*plex.*|org\\.kde\\.gwenview|.*vlc.*)$" }, opacity = "1.0 override" })

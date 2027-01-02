@@ -69,7 +69,7 @@ Scripts viejos: `Deprecados/`.
 | `SUPER + E` | File manager (AidyCExplorer) |
 | `SUPER + T` | Editor de texto |
 | `SUPER + C` | Calculadora |
-| `SUPER + K` | Cámara (Snapshot) |
+| `SUPER + K` | Cámara (Carmara) |
 | `SUPER + O` | Obsidian |
 | `SUPER + W` | Navegador (Zen) |
 | `SUPER + Space` | Jugoo launcher (`jugoo action launcher`) |

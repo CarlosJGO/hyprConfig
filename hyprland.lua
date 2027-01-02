@@ -39,14 +39,16 @@ local ok_theme, jugoo_theme = pcall(require, "config.jugoo_theme_generated")
 if ok_theme then jugoo_theme.apply() end
 -- >>> jugoo-acomodador end
 
--- Keep square corners after the generated theme is applied.
+-- Desenfoque propio, después del tema generado. Las esquinas y la separación se
+-- cambian en Jugoo: Configuración → Apariencia → Ventanas.
 hl.config({
 	decoration = {
-		rounding = 0,
 		blur = {
 			enabled = true,
-			size = 1,
-			passes = 1,
+			-- Global: Hyprland no permite un desenfoque distinto por ventana.
+			size = 6,
+			passes = 2,
+			noise = 0.03,
 			special = true,
 		},
 	},
